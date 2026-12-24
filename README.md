@@ -27,8 +27,11 @@ git commit -m "build: restore template SDK pin"
 With Docker, VS Code and Dev Containers installed, run **Dev Containers:
 Reopen in Container**. The [container](.devcontainer/devcontainer.json)
 builds from the pinned SDK recipe. The first build needs network access.
-For USB see the [SDK guide](platform/abt/.devcontainer/README.md#usb-and-builds).
-No host devices are passed through by default.
+On native Linux the container mounts the host `/dev` tree and allows USB
+serial, CDC ACM and traditional TTY devices without privileged mode. Use
+only on a trusted workstation. Rebuild once after updating the configuration.
+Connect a board and use `pio device list` to select the current port.
+On WSL attach the device to the distro first.
 
 ## Develop
 
