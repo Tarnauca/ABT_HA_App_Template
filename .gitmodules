@@ -1,0 +1,3 @@
+[submodule "platform/abt"]
+	path = platform/abt
+	url = git@github.com:Tarnauca/ABT_HA_mDX.git

@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ABT: Build", "type": "process", "command": "pio", "args": ["run"],
+      "group": {"kind": "build", "isDefault": true}, "problemMatcher": "$gcc"
+    },
+    {
+      "label": "ABT: Clean", "type": "process", "command": "pio", "args": ["run", "-t", "clean"]
+    },
+    {
+      "label": "ABT: Release build", "type": "process", "command": "pio", "args": ["run"],
+      "options": {"env": {"ABT_RELEASE": "1"}}, "problemMatcher": "$gcc"
+    },
+    {
+      "label": "ABT: Verify firmware", "type": "process", "command": "python3",
+      "args": ["test/check_firmware.py"], "dependsOn": "ABT: Build", "group": "test"
+    },
+    {
+      "label": "ABT: Upload USB", "type": "process", "command": "pio",
+      "args": ["run", "-t", "upload", "--upload-port", "${input:port}"]
+    },
+    {
+      "label": "ABT: Serial monitor", "type": "process", "command": "pio",
+      "args": ["device", "monitor", "--port", "${input:port}", "--baud", "115200"]
+    }
+  ],
+  "inputs": [{"id": "port", "type": "promptString", "description": "Board serial port (e.g. /dev/ttyUSB0)"}]
+}

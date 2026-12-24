@@ -1,0 +1,24 @@
+{
+  "name": "ABT PlatformIO Application",
+  "build": {
+    "dockerfile": "../platform/abt/sdk/devcontainer/Dockerfile",
+    "context": "../platform/abt/sdk/devcontainer"
+  },
+  "remoteUser": "vscode",
+  "containerEnv": {"PLATFORMIO_CORE_DIR": "/home/vscode/.platformio"},
+  "mounts": [
+    "source=abt-pio-${devcontainerId},target=/home/vscode/.platformio,type=volume"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": ["platformio.platformio-ide", "ms-vscode.cpptools"],
+      "settings": {
+        "platformio-ide.useBuiltinPIOCore": false,
+        "platformio-ide.useBuiltinPython": false,
+        "platformio-ide.customPATH": "/opt/abt/bin"
+      }
+    }
+  },
+  "postCreateCommand": "bash platform/abt/sdk/devcontainer/post-create.sh",
+  "postAttachCommand": "pio --version"
+}
