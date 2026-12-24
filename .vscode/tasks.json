@@ -21,9 +21,17 @@
       "args": ["run", "-t", "upload", "--upload-port", "${input:port}"]
     },
     {
+      "label": "ABT: Upload OTA", "type": "process", "command": "pio",
+      "args": ["run", "-e", "app", "-t", "abt_ota"],
+      "options": {"env": {"ABT_OTA_HOST": "${input:otaHost}"}}, "problemMatcher": "$gcc"
+    },
+    {
       "label": "ABT: Serial monitor", "type": "process", "command": "pio",
       "args": ["device", "monitor", "--port", "${input:port}", "--baud", "115200"]
     }
   ],
-  "inputs": [{"id": "port", "type": "promptString", "description": "Board serial port (e.g. /dev/ttyUSB0)"}]
+  "inputs": [
+    {"id": "port", "type": "promptString", "description": "Board serial port (e.g. /dev/ttyUSB0)"},
+    {"id": "otaHost", "type": "promptString", "description": "Device IP address or hostname"}
+  ]
 }

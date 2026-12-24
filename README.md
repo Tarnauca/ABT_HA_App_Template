@@ -7,7 +7,7 @@ wiring is needed. Check HA shows the current state after reconnect.
 
 ## Create an app
 
-This starter pins ABT SDK `v0.2.1`, a development baseline, not production
+This starter pins ABT SDK `v0.2.2`, a development baseline, not production
 firmware. Review the [hardware limitations](platform/abt/CHANGELOG.md) and
 [upgrade procedure](platform/abt/docs/releases.md). Version the app independently.
 
@@ -22,7 +22,7 @@ restore the initial template pin from the new repository root:
 
 ```sh
 git submodule add git@github.com:Tarnauca/ABT_HA_mDX.git platform/abt
-git -C platform/abt checkout --detach ea521117c1afc58b12f65234042c4bf4710fab72
+git -C platform/abt checkout --detach afc77e137c477138f764dc3ba5ef25ac1a0042eb
 git submodule update --init --recursive
 git add .gitmodules platform/abt
 git commit -m "build: restore template SDK pin"
@@ -63,8 +63,10 @@ python3 test/check_firmware.py
 ```
 
 For a clean release check use `ABT_RELEASE=1 pio run`. No task flashes a
-device unless you explicitly choose upload. For OTA and first-boot storage
-setup see the [platform documentation](platform/abt/README.md).
+device unless you explicitly choose upload. **ABT: Upload OTA** builds `app`
+and asks for the device IP or hostname. The new task still needs live hardware
+verification. See the [OTA guide](platform/abt/docs/dev-environment.md#ota-upload)
+for network requirements and credential rotation.
 
 To upgrade, fetch in `platform/abt`, check out the desired published commit
 there, run `git submodule update --init --recursive` **inside the SDK**,
