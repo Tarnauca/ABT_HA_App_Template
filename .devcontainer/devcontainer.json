@@ -6,7 +6,13 @@
   },
   "remoteUser": "vscode",
   "containerEnv": {"PLATFORMIO_CORE_DIR": "/home/vscode/.platformio"},
+  "runArgs": [
+    "--device-cgroup-rule=c 188:* rmw",
+    "--device-cgroup-rule=c 166:* rmw",
+    "--device-cgroup-rule=c 4:* rmw"
+  ],
   "mounts": [
+    "source=/dev,target=/dev,type=bind",
     "source=abt-pio-${devcontainerId},target=/home/vscode/.platformio,type=volume"
   ],
   "customizations": {
