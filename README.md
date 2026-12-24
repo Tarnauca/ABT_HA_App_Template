@@ -7,7 +7,7 @@ wiring is needed. Check HA shows the current state after reconnect.
 
 ## Create an app
 
-This starter pins ABT SDK `v0.1.0`, a development baseline, not production
+This starter pins ABT SDK `v0.2.0`, a development baseline, not production
 firmware. Review the [hardware limitations](platform/abt/CHANGELOG.md) and
 [upgrade procedure](platform/abt/docs/releases.md). Version the app independently.
 
@@ -22,7 +22,7 @@ restore the initial template pin from the new repository root:
 
 ```sh
 git submodule add git@github.com:Tarnauca/ABT_HA_mDX.git platform/abt
-git -C platform/abt checkout --detach 96e2e1059bcf392b9051d5079775adeba62e3400
+git -C platform/abt checkout --detach 7f6e75adf5615b6782796f5063135a9295d688f6
 git submodule update --init --recursive
 git add .gitmodules platform/abt
 git commit -m "build: restore template SDK pin"
@@ -36,6 +36,17 @@ serial, CDC ACM and traditional TTY devices without privileged mode. Use
 only on a trusted workstation. Rebuild once after updating the configuration.
 Connect a board and use `pio device list` to select the current port.
 On WSL attach the device to the distro first.
+
+## Deployment settings
+
+[deployment.ini](deployment.ini) contains public development defaults.
+Change both passwords before deployment: copy only the `[provisioning]` and
+`[ota]` password entries with their sections to `deployment.local.ini` here
+and replace both values. Use distinct 8-63 character printable ASCII values
+without quotes. Never commit private values or share built images.
+No passwords are generated. Rebuild after edits. For deployment use
+`ABT_RELEASE=1 ABT_DEPLOYMENT=1 pio run -e app` from a clean checkout.
+See [deployment settings](platform/abt/docs/dev-environment.md#deployment-settings).
 
 ## Develop
 

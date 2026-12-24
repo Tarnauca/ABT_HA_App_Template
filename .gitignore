@@ -1,4 +1,5 @@
 .pio/
+deployment.local.ini
 .vscode/*
 !.vscode/tasks.json
 !.vscode/extensions.json
