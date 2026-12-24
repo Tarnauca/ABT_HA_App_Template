@@ -7,6 +7,10 @@ wiring is needed. Check HA shows the current state after reconnect.
 
 ## Create an app
 
+This starter pins ABT SDK `v0.1.0`, a development baseline, not production
+firmware. Review the [hardware limitations](platform/abt/CHANGELOG.md) and
+[upgrade procedure](platform/abt/docs/releases.md). Version the app independently.
+
 Use **Use this template** on GitHub, then clone **your new repository**
 with `git clone --recurse-submodules <your-repository-url>`. You need SSH
 access to the SDK and its six dependencies. Open the app root, not the SDK.
@@ -18,7 +22,7 @@ restore the initial template pin from the new repository root:
 
 ```sh
 git submodule add git@github.com:Tarnauca/ABT_HA_mDX.git platform/abt
-git -C platform/abt checkout --detach b11e508384a36a13bf37cc1498188057e183740c
+git -C platform/abt checkout --detach 96e2e1059bcf392b9051d5079775adeba62e3400
 git submodule update --init --recursive
 git add .gitmodules platform/abt
 git commit -m "build: restore template SDK pin"
