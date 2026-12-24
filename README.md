@@ -1,1 +1,61 @@
 # ABT_HA_App_Template
+
+Start an independent ESP32 DevKit V4 application with a pinned ABT SDK.
+After the startup prompt, BOOT toggles a logical Home Assistant switch.
+Serial at 115200 shows transitions even without MQTT. No relay or extra
+wiring is needed. Check HA shows the current state after reconnect.
+
+## Create an app
+
+Use **Use this template** on GitHub, then clone **your new repository**
+with `git clone --recurse-submodules <your-repository-url>`. You need SSH
+access to the SDK and its six dependencies. Open the app root, not the SDK.
+
+If `platform/abt/sdk/devcontainer/Dockerfile` is missing, first run
+`git submodule update --init --recursive`. If a generator copied the files
+but omitted the gitlink (`git ls-files --stage platform/abt` prints nothing),
+restore the initial template pin from the new repository root:
+
+```sh
+git submodule add git@github.com:Tarnauca/ABT_HA_mDX.git platform/abt
+git -C platform/abt checkout --detach b11e508384a36a13bf37cc1498188057e183740c
+git submodule update --init --recursive
+git add .gitmodules platform/abt
+git commit -m "build: restore template SDK pin"
+```
+
+With Docker, VS Code and Dev Containers installed, run **Dev Containers:
+Reopen in Container**. The [container](.devcontainer/devcontainer.json)
+builds from the pinned SDK recipe. The first build needs network access.
+For USB see the [SDK guide](platform/abt/.devcontainer/README.md#usb-and-builds).
+No host devices are passed through by default.
+
+## Develop
+
+Change `custom_abt_app_name` and the board profile in [platformio.ini](platformio.ini).
+Set the independent app [VERSION](VERSION). Define hardware in [pins.h](src/pins.h)
+and [app_components.cpp](src/app_components.cpp); bind events in
+[application.cpp](src/application.cpp). Keep the platform runtime unchanged.
+
+Run **ABT: Verify firmware** from VS Code Tasks or use the terminal:
+
+```sh
+pio run
+python3 test/check_firmware.py
+```
+
+For a clean release check use `ABT_RELEASE=1 pio run`. No task flashes a
+device unless you explicitly choose upload. For OTA and first-boot storage
+setup see the [platform documentation](platform/abt/README.md).
+
+To upgrade, fetch in `platform/abt`, check out the desired published commit
+there, run `git submodule update --init --recursive` **inside the SDK**,
+rebuild the container and test before recording `platform/abt` in the app.
+Template changes do not propagate into generated repos.
+
+## CI
+
+Configure the repository Actions secret `ABT_CI_READ_TOKEN` with read-only
+contents access to this repository, the SDK and nested libraries. Secrets
+are not copied into generated apps. Run **Build application** manually after
+setup or push to `main`. CI verifies the compiled image and clean revisions.
